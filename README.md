@@ -1,3 +1,34 @@
+# TRELLIS.2 Studio for Windows
+
+Turn images into 3D models on an RTX 50-series GPU. This fork adds a desktop
+launcher for the original Studio queue, 3D viewer, gallery and export tools.
+
+## Start here
+
+1. Install Python 3.11 from python.org with the Python launcher and Tcl/Tk.
+2. If you don't already have a patched Microsoft TRELLIS.2 environment, follow
+   [Install](#install) below through Hugging Face login. Use this folder for
+   the patches and SDPA file. The app does not install CUDA, compile extensions
+   or grant access to gated weights.
+3. Extract the entire download and double-click **Start Studio.bat**. Browse to
+   your trusted Microsoft TRELLIS.2 folder containing the patched code and
+   virtual environment. No need to copy the launchers or Studio scripts.
+4. Optionally choose an output folder and click **Start Studio**. Keep the
+   controller open. It displays download and startup logs and opens a separate
+   Edge app window when ready. Without Edge it uses the default browser.
+5. Try a transparent PNG at 512, click **Add to queue**, then **Run queue**.
+   Use **Open outputs** to find the GLB. FBX requires Blender.
+
+Closing the viewer leaves the model loaded. **Open Studio** reconnects.
+**Stop** interrupts unfinished work and shuts down the server. Folder choices
+are stored in `%LOCALAPPDATA%\TrellisStudio\settings.json`. The server listens
+on loopback only. Keep this folder separate from the Microsoft checkout.
+
+For a 401 or 403 check [model access](#4-gated-hugging-face-models) and log in
+with the environment's `hf auth login` if huggingface-cli is unavailable.
+
+## Original project notes
+
 
 
 https://github.com/user-attachments/assets/a3711f70-289c-4b5b-bf20-a85622f6515f

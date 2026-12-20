@@ -30,7 +30,8 @@ from trellis2.pipelines import Trellis2ImageTo3DPipeline
 from trellis2.renderers import EnvMap
 from trellis2.utils import render_utils
 
-REPO_DIR = Path(__file__).parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_DIR = Path(os.environ.get("TRELLIS_ROOT", SCRIPT_DIR))
 # Default to siblings of the TRELLIS.2 checkout; override with env vars if you want them elsewhere.
 OUTPUT_DIR = Path(os.environ.get("TRELLIS_OUTPUT_DIR", REPO_DIR.parent / "outputs"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -60,7 +61,7 @@ def find_blender():
 
 
 BLENDER_EXE = find_blender()
-FBX_SCRIPT = REPO_DIR / "glb_to_fbx.py"
+FBX_SCRIPT = SCRIPT_DIR / "glb_to_fbx.py"
 print(f"Blender for FBX export: {BLENDER_EXE or 'NOT FOUND (FBX export will be skipped)'}")
 
 print("Loading TRELLIS.2 pipeline (this takes a couple of minutes)...")
@@ -394,5 +395,8 @@ with gr.Blocks(title="TRELLIS.2 Studio", delete_cache=(3600, 86400)) as demo:
 
 if __name__ == "__main__":
     # Gradio 6 moved `theme` off Blocks and onto launch().
-    demo.queue().launch(server_name="127.0.0.1", server_port=7861,
-                        inbrowser=False, theme=gr.themes.Soft())
+    demo.queue().launch(server_name="127.0.0.1", server_port=int(os.environ.get("TRELLIS_PORT", "7861")),
+                        inbrowser=False, theme=gr.themes.Soft(),
+                        prevent_thread_lock=True)
+    print("TRELLIS_STUDIO_READY", flush=True)
+    demo.block_thread()
